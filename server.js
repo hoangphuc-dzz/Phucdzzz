@@ -235,7 +235,13 @@ async function api(req, res, url) {
 }
 
 /* ---- file tĩnh: chỉ index.html và mp3 nằm cạnh server.js (có hỗ trợ Range cho nhạc) ---- */
-const MIME = { '.html': 'text/html; charset=utf-8', '.mp3': 'audio/mpeg' };
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.mp3': 'audio/mpeg',
+  '.jpeg': 'image/jpeg',
+  '.jpg': 'image/jpeg',
+  '.png': 'image/png'
+};
 function serve(req, res, url) {
   let p = decodeURIComponent(url.pathname);
   if (p === '/') p = '/index.html';
